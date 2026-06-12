@@ -1,36 +1,25 @@
 import { motion, type Variants } from 'framer-motion';
 import { forwardRef, type ElementType, type ReactNode } from 'react';
-import { luxuryCardHover } from '../lib/luxuryCardMotion';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+import {
+  STAGGER_CARD_DELAY,
+  STAGGER_CARD_DURATION,
+  staggerCardContainerVariants,
+  staggerCardItemVariants,
+} from '../lib/luxuryMotion';
+import { luxuryCardHover, luxuryCardHoverReduced } from '../lib/luxuryCardMotion';
 import { cn } from '../lib/utils';
 
-export const STAGGER_CARD_DELAY = 0.12;
-export const STAGGER_CARD_DURATION = 0.8;
+export { STAGGER_CARD_DELAY, STAGGER_CARD_DURATION };
 
-export const staggerCardViewport = { once: true, amount: 0.2 } as const;
+export const staggerCardViewport = { once: true, amount: 0.12 } as const;
 
-export const staggerCardContainerVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: STAGGER_CARD_DELAY,
-    },
-  },
-};
-
-export const staggerCardItemVariants: Variants = {
-  hidden: {
-    opacity: 0,
-    y: 60,
-    scale: 0.96,
-  },
+export const staggerCardItemReducedVariants: Variants = {
+  hidden: { opacity: 0, y: 10 },
   visible: {
     opacity: 1,
     y: 0,
-    scale: 1,
-    transition: {
-      duration: STAGGER_CARD_DURATION,
-      ease: 'easeOut',
-    },
+    transition: { duration: 0.45, ease: 'easeOut' },
   },
 };
 
@@ -48,7 +37,8 @@ export const StaggeredCardGrid = forwardRef<HTMLDivElement, StaggeredCardGridPro
         whileInView="visible"
         viewport={staggerCardViewport}
         variants={staggerCardContainerVariants}
-        className={cn(className)}
+        className={cn('stagger-card-grid', className)}
+        style={{ perspective: 1400 }}
       >
         {children}
       </motion.div>
@@ -63,15 +53,19 @@ interface StaggeredCardProps {
 }
 
 export function StaggeredCard({ children, className, as = 'div' }: StaggeredCardProps) {
+  const reducedMotion = useReducedMotion();
   const Component = motion[as] as ElementType;
 
   return (
     <Component
-      variants={staggerCardItemVariants}
-      whileHover={luxuryCardHover}
-      className={cn('luxury-card luxury-card--motion', className)}
+      variants={reducedMotion ? staggerCardItemReducedVariants : staggerCardItemVariants}
+      whileHover={reducedMotion ? luxuryCardHoverReduced : luxuryCardHover}
+      className={cn('luxury-card luxury-card--motion luxury-card-base premium-card group', className)}
+      style={{ transformStyle: 'preserve-3d' }}
     >
-      {children}
+      <div className="luxury-card__content flex h-full w-full min-h-0 flex-1 flex-col">
+        {children}
+      </div>
     </Component>
   );
 }

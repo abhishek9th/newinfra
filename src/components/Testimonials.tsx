@@ -2,7 +2,13 @@ import { useState } from 'react';
 import { motion, AnimatePresence, type Variants } from 'framer-motion';
 import { Play } from 'lucide-react';
 import CategoryTabs from './CategoryTabs';
+import LuxuryImageHover from './LuxuryImageHover';
 import { LuxuryImageReveal } from './LuxuryImageReveal';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+import { CHAPTER_CONTENT_DELAY } from '../lib/luxuryMotion';
+import { luxuryCardHover, luxuryCardHoverReduced } from '../lib/luxuryCardMotion';
+import { TESTIMONIAL_QUOTE_CLASS } from '../lib/sectionTypography';
+import SectionSurface from './SectionSurface';
 import SectionTitle from './SectionTitle';
 import { SECTION_CLIENT_TESTIMONIALS, TESTIMONIAL_CATEGORIES } from '../content/brandContent';
 
@@ -16,8 +22,8 @@ interface Testimonial {
   role: string;
 }
 
-const TESTIMONIAL_STAGGER = 0.15;
-const TESTIMONIAL_DURATION = 0.9;
+const TESTIMONIAL_STAGGER = 0.18;
+const TESTIMONIAL_DURATION = 1.2;
 const TESTIMONIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 const testimonialContainerVariants: Variants = {
@@ -25,6 +31,7 @@ const testimonialContainerVariants: Variants = {
   visible: {
     transition: {
       staggerChildren: TESTIMONIAL_STAGGER,
+      delayChildren: CHAPTER_CONTENT_DELAY,
     },
   },
 };
@@ -33,10 +40,14 @@ const testimonialCardVariants: Variants = {
   hidden: {
     opacity: 0,
     y: 40,
+    scale: 0.97,
+    filter: 'blur(5px)',
   },
   visible: {
     opacity: 1,
     y: 0,
+    scale: 1,
+    filter: 'blur(0px)',
     transition: {
       duration: TESTIMONIAL_DURATION,
       ease: TESTIMONIAL_EASE,
@@ -101,19 +112,16 @@ export default function Testimonials() {
   const filtered = testimonials.filter((t) => t.category === activeCategory);
 
   return (
-    <section id="testimonials" className="section-padding relative overflow-hidden bg-[#0B1F3A]">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(200,164,93,0.04),transparent_62%)]" />
-      <div className="section-divider absolute top-0 left-0 right-0" />
-
-      <div className="container-site relative">
-        <SectionTitle title={SECTION_CLIENT_TESTIMONIALS} />
+    <SectionSurface id="testimonials" variant="obsidian">
+      <div className="container-site">
+        <SectionTitle title={SECTION_CLIENT_TESTIMONIALS} layout="editorial" />
 
         <CategoryTabs
           categories={TESTIMONIAL_CATEGORIES}
           activeCategory={activeCategory}
           onChange={setActiveCategory}
           layoutId="testimonial-category-tab"
-          className="mb-12 sm:mb-16"
+          className="mb-8 sm:mb-10"
         />
 
         <AnimatePresence mode="wait">
@@ -121,9 +129,9 @@ export default function Testimonials() {
             key={activeCategory}
             initial="hidden"
             animate="visible"
-            exit={{ opacity: 0, transition: { duration: 0.35, ease: TESTIMONIAL_EASE } }}
+            exit={{ opacity: 0, transition: { duration: 0.55, ease: TESTIMONIAL_EASE } }}
             variants={testimonialContainerVariants}
-            className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2"
+            className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2 lg:gap-8"
           >
             {filtered.map((item) => (
               <TestimonialCard key={item.name} item={item} />
@@ -131,47 +139,54 @@ export default function Testimonials() {
           </motion.div>
         </AnimatePresence>
       </div>
-    </section>
+    </SectionSurface>
   );
 }
 
 function TestimonialCard({ item }: { item: Testimonial }) {
+  const reducedMotion = useReducedMotion();
+
   return (
     <motion.article
       variants={testimonialCardVariants}
-      className="testimonial-card glass-intelligence group relative overflow-hidden border border-ivory/[0.08]"
+      whileHover={reducedMotion ? luxuryCardHoverReduced : luxuryCardHover}
+      className="testimonial-card glass-intelligence luxury-card--motion group relative overflow-hidden border border-white/[0.06]"
     >
-      <div className="absolute inset-x-0 top-0 z-[11] h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      <div className="absolute inset-x-0 top-0 z-[11] h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
 
-      <div className="relative aspect-video overflow-hidden">
+      <LuxuryImageHover
+        className="relative aspect-video"
+        overlayClassName="bg-gradient-to-t from-black/92 via-black/40 to-black/20"
+      >
         <LuxuryImageReveal className="h-full w-full">
           <img
             src={item.poster}
             alt=""
-            className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
+            className="h-full w-full object-cover"
             loading="lazy"
           />
         </LuxuryImageReveal>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/90 via-[#0B1F3A]/35 to-[#0B1F3A]/20 transition-opacity duration-500 group-hover:from-[#0B1F3A]/85" />
         <span className="absolute left-5 top-5 z-[1] font-body text-[10px] uppercase tracking-[0.2em] text-gold">
           {item.category}
         </span>
-        <button
+        <motion.button
           type="button"
           aria-label={`Play testimonial from ${item.name}`}
-          className="absolute left-1/2 top-1/2 z-[1] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-gold/45 bg-[#0B1F3A]/55 backdrop-blur-md transition-all duration-500 group-hover:scale-105 group-hover:border-gold group-hover:bg-gold/15 sm:h-[4.5rem] sm:w-[4.5rem]"
+          className="absolute left-1/2 top-1/2 z-[2] flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-gold/45 bg-black/60 backdrop-blur-md sm:h-[4.5rem] sm:w-[4.5rem]"
+          whileHover={{ scale: 1.05, borderColor: 'rgba(212, 175, 55, 0.85)', backgroundColor: 'rgba(212, 175, 55, 0.12)' }}
+          transition={{ duration: 0.55, ease: TESTIMONIAL_EASE }}
         >
           <Play className="ml-0.5 h-5 w-5 fill-gold text-gold sm:h-6 sm:w-6" strokeWidth={0} />
-        </button>
-      </div>
+        </motion.button>
+      </LuxuryImageHover>
 
-      <div className="relative z-[1] p-6 sm:p-8">
-        <div className="mb-5 h-px w-10 bg-gold/40" />
-        <blockquote className="font-body mb-7 text-sm leading-relaxed text-platinum/85 sm:text-base sm:leading-[1.75]">
+      <div className="luxury-card__content relative z-[1] p-6 sm:p-8">
+        <div className="section-heading-divider mb-6 h-[2px] w-12 opacity-70 sm:mb-7" />
+        <blockquote className={TESTIMONIAL_QUOTE_CLASS}>
           &ldquo;{item.quote}&rdquo;
         </blockquote>
-        <div className="border-t border-ivory/[0.06] pt-5">
-          <p className="font-display text-base text-ivory sm:text-lg">{item.name}</p>
+        <div className="mt-7 border-t border-ivory/[0.06] pt-5 sm:mt-8">
+          <p className="font-display text-lg text-ivory sm:text-xl">{item.name}</p>
           <p className="font-body mt-1.5 text-xs tracking-wide text-platinum/55 sm:text-sm">
             {item.role}
           </p>

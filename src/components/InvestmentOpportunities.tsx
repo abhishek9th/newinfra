@@ -1,4 +1,7 @@
 import { ArrowUpRight, BarChart3, Layers, Target, TrendingUp } from 'lucide-react';
+import { CARD_TITLE_CLASS } from '../lib/sectionTypography';
+import SectionHeadingDivider from './SectionHeadingDivider';
+import SectionSurface from './SectionSurface';
 import SectionTitle from './SectionTitle';
 import { StaggeredCard, StaggeredCardGrid } from './StaggeredCardReveal';
 import {
@@ -61,21 +64,19 @@ const opportunities = [
 
 export default function InvestmentOpportunities() {
   return (
-    <section id="investment-opportunities" className="section-padding relative overflow-hidden bg-[#0B1F3A]">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(200,164,93,0.04),transparent_65%)]" />
-      <div className="section-divider absolute top-0 left-0 right-0" />
-
-      <div className="container-site relative">
+    <SectionSurface id="investment-opportunities" variant="texture">
+      <div className="container-site">
         <SectionTitle
           title={SECTION_INVESTMENT_OPPORTUNITIES}
           description={DESC_INVESTMENT_OPPORTUNITIES}
+          layout="editorial"
         />
 
-        <StaggeredCardGrid className="mb-14 grid grid-cols-2 gap-4 sm:mb-16 sm:gap-5 lg:grid-cols-4">
+        <StaggeredCardGrid className="mb-8 grid grid-cols-1 gap-3 sm:mb-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {advisoryPillars.map((pillar) => (
             <StaggeredCard
               key={pillar.label}
-              className="flex items-center gap-3 border border-ivory/[0.08] bg-ivory/[0.03] px-4 py-4 sm:px-5 sm:py-5"
+              className="luxury-card-base flex items-center gap-3 px-4 py-4 sm:px-5 sm:py-5"
             >
               <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-gold/25">
                 <pillar.icon className="h-4 w-4 text-gold" strokeWidth={1.5} />
@@ -87,13 +88,15 @@ export default function InvestmentOpportunities() {
           ))}
         </StaggeredCardGrid>
 
-        <StaggeredCardGrid className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2">
+        <SectionHeadingDivider align="left" className="mb-8 sm:mb-10" />
+
+        <StaggeredCardGrid className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2 lg:gap-8">
           {opportunities.map((item) => (
             <OpportunityCard key={item.category} item={item} />
           ))}
         </StaggeredCardGrid>
       </div>
-    </section>
+    </SectionSurface>
   );
 }
 
@@ -101,18 +104,16 @@ function OpportunityCard({ item }: { item: (typeof opportunities)[number] }) {
   return (
     <StaggeredCard
       as="article"
-      className="group relative flex flex-col border border-ivory/[0.08] bg-ivory/[0.03]"
+      className="luxury-card-base luxury-card group relative flex flex-col"
     >
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/45 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
 
       <div className="flex items-start justify-between gap-4 p-6 sm:p-8">
         <div className="min-w-0 flex-1">
-          <p className="font-body mb-2 text-[10px] uppercase tracking-[0.2em] text-gold">
+          <p className="font-body mb-2 text-[10px] uppercase tracking-[0.2em] text-gold-metallic">
             {item.focus}
           </p>
-          <h3 className="font-display text-xl leading-snug text-ivory sm:text-2xl">
-            {item.category}
-          </h3>
+          <h3 className={CARD_TITLE_CLASS}>{item.category}</h3>
         </div>
 
         <a
@@ -137,7 +138,7 @@ function OpportunityCard({ item }: { item: (typeof opportunities)[number] }) {
           <p className="font-body mb-2 text-[10px] uppercase tracking-[0.15em] text-platinum/45">
             Investment Profile
           </p>
-          <p className="font-display text-base text-gold">{item.profile}</p>
+          <p className="font-display text-lg text-gold-metallic sm:text-xl">{item.profile}</p>
         </div>
       </div>
 

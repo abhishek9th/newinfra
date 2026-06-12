@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import CategoryTabs from './CategoryTabs';
+import LuxuryImageHover from './LuxuryImageHover';
 import { LuxuryImageReveal } from './LuxuryImageReveal';
 import SectionTitle from './SectionTitle';
+import { luxuryCardHover } from '../lib/luxuryCardMotion';
 import { LUXURY_EASE } from '../lib/motion';
 import {
   CTA_EXPLORE_PROPERTIES,
@@ -202,7 +204,7 @@ export default function FeaturedInventory() {
   const filtered = projects.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="featured-projects" className="section-padding relative overflow-hidden bg-[#0B1F3A]">
+    <section id="featured-projects" className="section-padding relative overflow-hidden bg-brand-bg">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(200,164,93,0.035),transparent_65%)]" />
       <div className="section-divider absolute top-0 left-0 right-0" />
 
@@ -240,28 +242,28 @@ export default function FeaturedInventory() {
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="property-card group flex flex-col overflow-hidden border border-ivory/[0.08] bg-ivory/[0.03]"
+      initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
+      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      transition={{ duration: 0.95, delay: index * 0.12, ease: LUXURY_EASE }}
+      whileHover={luxuryCardHover}
+      className="property-card luxury-card--motion group flex flex-col overflow-hidden"
     >
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <LuxuryImageHover
+        className="relative aspect-[16/10]"
+        overlayClassName="bg-gradient-to-t from-black/95 via-black/50 to-black/15"
+      >
         <LuxuryImageReveal className="h-full w-full">
           <img
             src={project.image}
             alt={project.name}
-            className="property-card__image h-full w-full object-cover"
+            className="h-full w-full object-cover"
             loading="lazy"
           />
         </LuxuryImageReveal>
-        <div
-          className="property-card__overlay absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/95 via-[#0B1F3A]/45 to-[#0B1F3A]/15"
-          aria-hidden="true"
-        />
-        <span className="absolute left-5 top-5 z-[1] font-body text-[10px] uppercase tracking-[0.2em] text-gold">
+        <span className="absolute left-5 top-5 z-[2] font-body text-[10px] uppercase tracking-[0.2em] text-gold">
           {project.category}
         </span>
-      </div>
+      </LuxuryImageHover>
 
       <div className="property-card__content flex flex-1 flex-col p-6 sm:p-8">
         <h3 className="font-display mb-2 text-xl text-ivory sm:text-2xl">{project.name}</h3>
@@ -292,8 +294,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </div>
 
         <div className="property-card__cta mt-8">
-          <div className="property-card__cta-line mb-3 h-px bg-[#C8A45D]" />
-          <span className="font-body inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#C8A45D]">
+          <div className="property-card__cta-line mb-3 h-px" />
+          <span className="font-body inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-gold-metallic">
             {CTA_EXPLORE_PROPERTIES}
             <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
           </span>

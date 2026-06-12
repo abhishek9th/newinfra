@@ -1,4 +1,6 @@
 import { Brain, KeyRound, LineChart, ShieldCheck, Handshake } from 'lucide-react';
+import { CARD_TITLE_CLASS } from '../lib/sectionTypography';
+import SectionSurface from './SectionSurface';
 import SectionTitle from './SectionTitle';
 import { StaggeredCard, StaggeredCardGrid } from './StaggeredCardReveal';
 import { SECTION_WHY_SMART_INFRA, WHY_SMART_INFRA_FEATURES } from '../content/brandContent';
@@ -12,20 +14,17 @@ const features = WHY_SMART_INFRA_FEATURES.map((title, i) => ({
 
 export default function WhySmartInfra() {
   return (
-    <section id="why-smart-infra" className="section-padding relative overflow-hidden bg-[#0B1F3A]">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(200,164,93,0.035),transparent_70%)]" />
-      <div className="section-divider absolute top-0 left-0 right-0" />
+    <SectionSurface id="why-smart-infra" variant="gold-light" goldAccent="center">
+      <div className="container-site">
+        <SectionTitle title={SECTION_WHY_SMART_INFRA} layout="editorial" />
 
-      <div className="container-site relative">
-        <SectionTitle title={SECTION_WHY_SMART_INFRA} />
-
-        <StaggeredCardGrid className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-5">
+        <StaggeredCardGrid className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4 2xl:grid-cols-5">
           {features.map((feature) => (
             <FeatureCard key={feature.title} {...feature} />
           ))}
         </StaggeredCardGrid>
       </div>
-    </section>
+    </SectionSurface>
   );
 }
 
@@ -39,22 +38,20 @@ function FeatureCard({
   return (
     <StaggeredCard
       as="article"
-      className="group relative flex flex-col items-center border border-ivory/[0.08] bg-ivory/[0.03] px-6 py-10 text-center sm:px-8 sm:py-12"
+      className="luxury-card-base luxury-card group relative flex flex-col items-center px-6 py-9 text-center sm:px-8 sm:py-11"
     >
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-      <div className="mb-8 flex h-14 w-14 items-center justify-center border border-gold/25 transition-all duration-500 group-hover:border-gold/55 group-hover:bg-gold/[0.06] group-hover:shadow-[0_0_24px_rgba(200,164,93,0.12)]">
+      <div className="mb-8 flex h-14 w-14 items-center justify-center border border-gold/25 transition-all duration-500 group-hover:border-gold/55 group-hover:bg-gold/[0.06] group-hover:shadow-[0_0_24px_rgba(212,175,55,0.12)]">
         <Icon
           className="h-5 w-5 text-gold transition-transform duration-500 group-hover:scale-110"
           strokeWidth={1.5}
         />
       </div>
 
-      <h3 className="font-body text-sm font-medium leading-snug tracking-wide text-ivory sm:text-[0.9375rem]">
-        {title}
-      </h3>
+      <h3 className={CARD_TITLE_CLASS}>{title}</h3>
 
-      <div className="mt-8 h-px w-6 bg-gold/30 transition-all duration-500 group-hover:w-12 group-hover:bg-gold/60" />
+      <div className="section-heading-divider mt-7 h-[2px] w-8 opacity-60 transition-all duration-500 group-hover:w-14 group-hover:opacity-100 sm:mt-8" />
     </StaggeredCard>
   );
 }

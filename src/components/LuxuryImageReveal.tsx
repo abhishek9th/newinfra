@@ -2,7 +2,7 @@ import { motion, type Variants } from 'framer-motion';
 import type { ImgHTMLAttributes, ReactNode } from 'react';
 import { cn } from '../lib/utils';
 
-export const LUXURY_IMAGE_REVEAL_DURATION = 1.2;
+export const LUXURY_IMAGE_REVEAL_DURATION = 1.35;
 
 export const luxuryImageRevealVariants: Variants = {
   hidden: {

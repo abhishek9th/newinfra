@@ -24,11 +24,10 @@ export const CTA_SCHEDULE_CONSULTATION = 'Schedule Consultation';
 export const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'About Us', href: '#about' },
-  { label: 'Luxury Residential', href: '#featured-projects' },
+  { label: 'Luxury Residential', href: '#services' },
   { label: 'Commercial Properties', href: '#services' },
   { label: 'Investment Advisory', href: '#intelligence' },
   { label: 'NRI Services', href: '#nri-services' },
-  { label: 'Featured Projects', href: '#featured-projects' },
   { label: 'Contact Us', href: '#contact' },
 ] as const;
 
@@ -191,12 +190,11 @@ export const AUDIENCE_TYPES = [
 // —— Footer navigation (verbatim) ——
 export const FOOTER_NAV_LINKS = [
   { label: 'About Us', href: '#about' },
-  { label: 'Luxury Residential', href: '#featured-projects' },
+  { label: 'Luxury Residential', href: '#services' },
   { label: 'Commercial Properties', href: '#services' },
   { label: 'Investment Advisory', href: '#intelligence' },
   { label: 'NRI Services', href: '#nri-services' },
   { label: 'Property Selling Services', href: '#services' },
-  { label: 'Featured Projects', href: '#featured-projects' },
   { label: 'Market Insights', href: '#intelligence' },
   { label: 'Book Consultation', href: '#contact' },
   { label: 'Contact Us', href: '#contact' },

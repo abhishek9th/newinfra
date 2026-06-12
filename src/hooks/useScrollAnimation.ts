@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { METRIC_ANIMATION_DURATION } from '../lib/metricAnimation';
 
-export const PREMIUM_COUNTER_DURATION = 2200;
+export const PREMIUM_COUNTER_DURATION = METRIC_ANIMATION_DURATION;
 
 export function easeOutCubic(t: number): number {
   return 1 - Math.pow(1 - t, 3);
@@ -38,6 +39,12 @@ export function useCounter(
 
   useEffect(() => {
     if (!isVisible) return;
+
+    if (duration <= 0) {
+      setCount(end);
+      setIsComplete(true);
+      return;
+    }
 
     let startTime: number | null = null;
     let animationFrame: number;
