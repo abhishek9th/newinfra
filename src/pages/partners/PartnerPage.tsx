@@ -31,10 +31,13 @@ export default function PartnerPage() {
     <div className="overflow-x-hidden bg-brand-bg text-ivory">
       <Navbar />
 
-      <section className="relative flex min-h-[52vh] items-end overflow-hidden sm:min-h-[58vh] md:min-h-[64vh]">
+      <section className="partner-hero relative flex min-h-[48svh] items-end overflow-hidden sm:min-h-[58vh] md:min-h-[64vh]">
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${partner.heroImage})` }}
+          className="partner-hero__bg absolute inset-0 bg-cover bg-no-repeat"
+          style={{
+            backgroundImage: `url(${partner.heroImage})`,
+            backgroundPosition: partner.heroImagePosition ?? 'center',
+          }}
           aria-hidden="true"
         />
         <div className="pointer-events-none absolute inset-0 bg-black/62" aria-hidden="true" />
@@ -64,7 +67,7 @@ export default function PartnerPage() {
 
             <div className="section-heading-divider mb-6 h-[2px] w-[100px] sm:mb-8" />
 
-            <h1 className={`${SECTION_HEADING_CLASS} mb-6 max-w-4xl sm:mb-8`}>{partner.headline}</h1>
+            <h1 className={`${SECTION_HEADING_CLASS} mb-6 max-w-4xl text-balance break-words sm:mb-8`}>{partner.headline}</h1>
 
             <p className={`${SECTION_LEAD_CLASS} max-w-3xl`}>{partner.description}</p>
           </motion.div>

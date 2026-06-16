@@ -84,7 +84,7 @@ export default function NavPartnersDropdown({
                   <Link
                     key={item.slug}
                     to={getPartnerPath(item.slug)}
-                    className="font-body block border-b border-ivory/5 py-3.5 text-sm text-platinum/60 transition-colors duration-500 hover:text-gold"
+                    className="font-body block break-words border-b border-ivory/5 py-3.5 text-sm text-platinum/60 transition-colors duration-500 hover:text-gold"
                     onClick={handleItemClick}
                   >
                     {item.label}

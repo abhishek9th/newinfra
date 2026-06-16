@@ -18,7 +18,8 @@ export default function CategoryTabs<T extends string>({
   className,
 }: CategoryTabsProps<T>) {
   return (
-    <div className={cn('flex flex-wrap items-center justify-center gap-2.5 sm:gap-3', className)}>
+    <div className={cn('category-tabs-scroll -mx-1 overflow-x-auto px-1 pb-1 sm:mx-0 sm:overflow-visible sm:px-0 sm:pb-0', className)}>
+      <div className="flex min-w-min flex-wrap items-center justify-center gap-2.5 sm:min-w-0 sm:gap-3">
       {categories.map((category) => {
         const isActive = activeCategory === category;
 
@@ -28,7 +29,7 @@ export default function CategoryTabs<T extends string>({
             type="button"
             onClick={() => onChange(category)}
             className={cn(
-              'relative font-body min-h-11 px-4 py-3 text-[11px] tracking-wide transition-colors duration-500 sm:px-5 sm:text-xs',
+              'relative font-body min-h-11 shrink-0 whitespace-nowrap px-4 py-3 text-[11px] tracking-wide transition-colors duration-500 sm:px-5 sm:text-xs',
               isActive ? 'text-ivory' : 'text-platinum/60 hover:text-ivory',
             )}
           >
@@ -43,6 +44,7 @@ export default function CategoryTabs<T extends string>({
           </button>
         );
       })}
+      </div>
     </div>
   );
 }
